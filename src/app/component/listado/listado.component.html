@@ -1,0 +1,45 @@
+<div class="content">
+  <h2>Listado de Sensores</h2>
+
+  <mat-form-field appearance="outline" class="filtro">
+    <mat-label>Filtrar por Dispositivo</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Ej: MIN01">
+  </mat-form-field>
+
+  <button mat-raised-button color="accent" (click)="irARegistro()" class="nuevo">
+    <mat-icon>add_circle</mat-icon> Nuevo Registro
+  </button>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+    <ng-container matColumnDef="dispositivoId">
+      <th mat-header-cell *matHeaderCellDef> Dispositivo </th>
+      <td mat-cell *matCellDef="let e"> {{ e.dispositivoId }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="temperatura">
+      <th mat-header-cell *matHeaderCellDef> Temperatura </th>
+      <td mat-cell *matCellDef="let e"> {{ e.temperatura }} °C </td>
+    </ng-container>
+
+    <ng-container matColumnDef="vibracion">
+      <th mat-header-cell *matHeaderCellDef> Vibración </th>
+      <td mat-cell *matCellDef="let e"> {{ e.vibracion }} Hz </td>
+    </ng-container>
+
+    <ng-container matColumnDef="humedad">
+      <th mat-header-cell *matHeaderCellDef> Humedad </th>
+      <td mat-cell *matCellDef="let e"> {{ e.humedad }} % </td>
+    </ng-container>
+
+    <ng-container matColumnDef="fechaRegistro">
+      <th mat-header-cell *matHeaderCellDef> Fecha Registro </th>
+      <td mat-cell *matCellDef="let e"> {{ e.fechaRegistro | date:'short' }} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+  </table>
+
+  <mat-paginator [pageSize]="5"></mat-paginator>
+</div>
+

@@ -1,0 +1,49 @@
+<div class="container">
+  <h2>Registrar nueva lectura</h2>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <mat-form-field appearance="outline" class="campo">
+      <mat-label>Dispositivo ID</mat-label>
+      <input matInput formControlName="dispositivoId" required>
+      <mat-error *ngIf="form.get('dispositivoId')?.hasError('required')">
+        El dispositivo ID es obligatorio
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo">
+      <mat-label>Temperatura</mat-label>
+      <input matInput type="number" formControlName="temperatura" required>
+      <mat-error *ngIf="form.get('temperatura')?.hasError('required')">
+        Ingrese la temperatura
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo">
+      <mat-label>Vibración</mat-label>
+      <input matInput type="number" formControlName="vibracion" required>
+      <mat-error *ngIf="form.get('vibracion')?.hasError('required')">
+        Ingrese la vibración
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo">
+      <mat-label>Humedad</mat-label>
+      <input matInput type="number" formControlName="humedad" required>
+      <mat-error *ngIf="form.get('humedad')?.hasError('required')">
+        Ingrese la humedad
+      </mat-error>
+    </mat-form-field>
+
+    <div class="botones">
+      <button mat-raised-button color="accent" type="submit" [disabled]="form.invalid">
+        <mat-icon>check_circle</mat-icon> OK
+      </button> 
+      
+      <button mat-stroked-button color="warn" (click)="salir()">
+        <mat-icon>logout</mat-icon> Salir
+      </button>
+
+    </div>
+  </form>
+</div>
+
